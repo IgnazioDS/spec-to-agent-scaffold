@@ -1,0 +1,23 @@
+{
+  "slug": "spec-to-agent-scaffold",
+  "name": "Spec to Agent Scaffold",
+  "category": "Developer Tool",
+  "track": "Automation",
+  "stage": "Scoping",
+  "summary": "A generator that turns structured product specs into typed Python agent service skeletons.",
+  "problem": "Teams repeatedly rewrite the same boilerplate for tool registration, config, evals, and deployment.",
+  "users": "Solo builders, agencies, AI product teams",
+  "stack": [
+    "Python",
+    "Jinja",
+    "Pydantic",
+    "FastAPI"
+  ],
+  "why_now": "Agent projects still have a high setup tax despite repeated architectural patterns.",
+  "mvp": [
+    "Parse a structured spec file",
+    "Generate service, config, and test skeletons",
+    "Emit a default eval harness",
+    "Create deployment-ready project docs"
+  ]
+}
