@@ -1,59 +1,63 @@
 # Spec to Agent Scaffold
 
-A generator that turns structured product specs into typed Python agent service skeletons.
+Python scaffold generator for teams that want to turn structured product specs into typed AI agent service skeletons instead of rebuilding the same boilerplate on every project.
 
-## Problem
+## What It Does
 
-Teams repeatedly rewrite the same boilerplate for tool registration, config, evals, and deployment.
+`spec-to-agent-scaffold` is aimed at the recurring setup layer behind agent products: service wiring, typed models, configuration, basic tests, and evaluation hooks. The goal is to move from "idea in a spec doc" to "repository with a working project contract" much faster.
 
-## Users
+Core outcomes:
 
-Solo builders, agencies, AI product teams
+- Parse structured specs into a normalized project contract
+- Generate typed Python package scaffolding
+- Create starter docs, tests, and evaluation placeholders
+- Give teams a consistent baseline for agent-service delivery
 
-## Core Capabilities
+## Why It Exists
 
-- Parse a structured spec file
-- Generate service, config, and test skeletons
-- Emit a default eval harness
-- Create deployment-ready project docs
+Agent projects still pay the same setup tax repeatedly: config loading, package layout, test harnesses, typed request models, deployment notes, and placeholder evaluation plumbing. This repository positions that repeated setup as a productized generator rather than a one-off script.
 
-## Why This Matters
+## What Ships Today
 
-Agent projects still have a high setup tax despite repeated architectural patterns.
+This repository currently ships an honest showcase-state implementation:
 
-## Architecture
+- A Python CLI scaffold in `src/spec_to_agent_scaffold/`
+- Typed project metadata in `project.json`
+- Architecture and roadmap notes in `docs/`
+- Baseline regression coverage in `tests/`
+- A Vercel-ready landing page (`index.html`, `styles.css`) used for demos and public previews
 
-- `core`: domain logic for spec to agent scaffold.
-- `cli`: operator-facing entrypoint for local workflows and smoke checks.
-- `docs/`: product notes, roadmap, and architecture decisions.
-- `tests/`: baseline regression coverage for the project contract.
+## Repository Layout
 
-## Local Usage
+- `src/spec_to_agent_scaffold/`: CLI entrypoint, models, and catalog metadata
+- `docs/`: roadmap and architecture notes
+- `tests/`: baseline contract tests
+- `index.html` and `styles.css`: static marketing page for the project
+
+## Quickstart
 
 ```bash
+git clone https://github.com/IgnazioDS/spec-to-agent-scaffold.git
+cd spec-to-agent-scaffold
+uv sync
+
 uv run spec-to-agent-scaffold summary
 uv run spec-to-agent-scaffold capabilities
 uv run spec-to-agent-scaffold roadmap
 ```
 
-## Initial Stack Direction
+## Planned Stack Direction
 
-Python, Jinja, Pydantic, FastAPI
+Python, Pydantic, Jinja, FastAPI, evaluation tooling
 
-## Delivery Standard
+## Showcase Site
 
-- Clear product thesis
-- Setup that works locally
-- Tests for the primary contract
-- Documentation for roadmap and architecture
-- Space for production integrations in the next iteration
-
-## Showcase
-
-This repository ships with a static Vercel-ready landing page for demos and previews.
+The repository includes a static landing page for lightweight demos and portfolio visibility.
 
 ```bash
 vercel deploy -y
 ```
 
-The deployed site presents Spec to Agent Scaffold as a standalone product page.
+## License
+
+MIT — see [LICENSE](./LICENSE).
